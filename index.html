@@ -152,6 +152,37 @@ footer{background:var(--plum);color:#f3c9d8;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.gen,.share{grid-template-columns:minmax(0,1fr)}.stage{position:static}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{max-width:420px;width:100%;margin:0 auto}}
 @media(max-width:600px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}.count div{min-width:58px}.count b{font-size:23px}}
+/* modern layer */
+nav{background:transparent;color:var(--ink);position:absolute;inset:0 0 auto;z-index:4;padding-top:16px}
+.logo{font-size:21px}
+.hero{padding-top:clamp(84px,9vw,110px);background:
+  radial-gradient(55% 65% at 92% 8%,light-dark(#ffe1c7,#4a1a3a),transparent 62%),
+  radial-gradient(45% 60% at 0% 95%,light-dark(#e6dcff,#2a1450),transparent 62%),
+  radial-gradient(40% 50% at 45% 35%,light-dark(#ffd2e2,#3d1030),transparent 70%),var(--hero)}
+.hero::before{opacity:.22}
+#app{position:relative}
+.top h1{font-size:clamp(46px,7.4vw,88px);font-weight:700;letter-spacing:-.025em;line-height:.95}
+.top p{font-size:clamp(16px,1.6vw,19px)}
+.panel{background:light-dark(#ffffffc4,#2a1020c4);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid light-dark(#ffffff,#ffffff1c);border-radius:30px;box-shadow:0 24px 60px light-dark(#c2185b1c,#0008)}
+.panel>div:not(.row){padding-bottom:16px;border-bottom:1px solid var(--line)}
+.panel>div.names,.panel>div:has(.names){border-bottom:0;padding-bottom:0}
+.stage{border-radius:32px;box-shadow:0 30px 70px light-dark(#c2185b26,#000a),inset 0 0 0 1px light-dark(#fff,#ffffff14)}
+.chip{transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;background:light-dark(#fff8,#ffffff08)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{box-shadow:0 8px 18px light-dark(#4a103033,#0006)}
+#m1s,#m2s{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+#m1s .chip,#m2s .chip{flex-direction:column;justify-content:center;border-radius:18px;padding:10px 4px;gap:6px;font-size:12.5px;min-height:76px}
+#m1s .chip svg,#m2s .chip svg{width:32px;height:32px;border-radius:9px}
+.go{background:linear-gradient(135deg,#ff73a1,#e0315b 55%,#b8174f);box-shadow:0 10px 24px #e0315b4d}
+.go:hover{filter:brightness(1.06);background:linear-gradient(135deg,#ff73a1,#e0315b 55%,#b8174f)}
+.ghost{background:light-dark(#ffffffa0,#ffffff0a)}
+h2{letter-spacing:-.02em;font-weight:700}
+.sway{transform-box:view-box;transform-origin:211px -6px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}}
+.gal button{transition:transform .2s,box-shadow .2s}.gal button:hover{transform:translateY(-4px);box-shadow:0 18px 36px light-dark(#c2185b22,#0008)}
+.shot{border-radius:26px}
+footer{background:light-dark(#4a1030,#12050d)}
 @supports(min-height:100svh){#view{min-height:calc(100svh - 60px)}}
 @media(max-width:600px){
   .band{padding:22px 16px}
@@ -162,6 +193,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   #main{height:min(30vh,260px);width:100%}
   .cap{justify-content:center;margin-top:2px}.cap h3{font-size:17px;text-align:center}.cap small{display:none}
   .panel{padding:16px;gap:16px;border-radius:20px}
+  #m1s,#m2s{display:flex}
+  #m1s .chip,#m2s .chip{min-width:78px}
+  nav{padding-top:10px}.hero{padding-top:64px}
   .panel .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .panel .chips::-webkit-scrollbar{display:none}
   .panel .chip{flex:none;scroll-snap-align:start}
@@ -299,7 +333,11 @@ const PAL={
   lilac:{n:"Lilac",base:"#cbb6ec",ink:"#fffaf3",acc:"#f27aa6",leaf:"#7fcbb2",rib:"#b39ad9"},
   vanilla:{n:"Vanilla",base:"#f7efe3",ink:"#f08aa6",acc:"#c93d5c",leaf:"#74b885",rib:"#e5d6c2"},
   berry:{n:"Berry",base:"#b23158",ink:"#ffe3ea",acc:"#ffffff",leaf:"#86d6a3",rib:"#8f2247"},
-  sky:{n:"Baby blue",base:"#bfdff4",ink:"#ffffff",acc:"#f0779f",leaf:"#f5cf5e",rib:"#9fc6e2"}
+  sky:{n:"Baby blue",base:"#bfdff4",ink:"#ffffff",acc:"#f0779f",leaf:"#f5cf5e",rib:"#9fc6e2"},
+  peach:{n:"Peach",base:"#ffcdb5",ink:"#ffffff",acc:"#e8577e",leaf:"#7cc49a",rib:"#f2b39a"},
+  matcha:{n:"Matcha",base:"#cfe2bf",ink:"#fffaf0",acc:"#e86f93",leaf:"#5f9a6b",rib:"#b6cfa3"},
+  butter:{n:"Butter",base:"#fbe6a2",ink:"#ffffff",acc:"#e2577b",leaf:"#7ab88a",rib:"#ecd189"},
+  midnight:{n:"Midnight",base:"#2e2a4f",ink:"#ffd6e4",acc:"#f27aa6",leaf:"#9fe0c8",rib:"#211e3b"}
 };
 const GOLD="#f6c445";
 const M={
@@ -311,18 +349,23 @@ const M={
  star:[".....a.....",".....a.....","....aaa....","....aaa....","aaaaaaaaaaa",".aaaaaaaaa.","..aaaaaaa..","...aaaaa...","..aaa.aaa..",".aa.....aa.","a.........a"],
  bunny:["..a.....a..",".aba...aba.",".aba...aba.",".aba...aba.","..aaaaaaa..",".aaaaaaaaa.",".aa.aaa.aa.",".aaaabaaaa.","..aaaaaaa..","...aaaaa...","..aa...aa.."],
  snow:[".....a.....","...a.a.a...","....aaa....",".a...a...a.","..a..a..a..","aaaaaaaaaaa","..a..a..a..",".a...a...a.","....aaa....","...a.a.a...",".....a....."],
+ butterfly:["bbb.....bbb","babb.a.bbab","bbbbbabbbbb","bbbbbabbbbb",".bbbbabbbb.","..bbbabbb..",".bbbbabbbb.","babbbabbbab","bbbb.a.bbbb",".bb..a..bb.","..........."],
+ cloud:["...........","....aaa....","...aaaaa...","..aaaaaaaa.",".aaaaaaaaaa","aaaaaaaaaaa","aaaaaaaaaaa",".aaaaaaaaa.","...........","..b..b..b..",".b..b..b..."],
+ bear:[".aa.....aa.","abba...abba",".aaaaaaaaa.","aaaaaaaaaaa","aa.aaaaa.aa","aaaaaaaaaaa","aaaabbbaaaa","aaabbbbbaaa",".aaabbbaaa.","..aaaaaaa..","....aaa...."],
+ mushroom:["...bbbbb...",".bbbabbbbb.","bbaaabbabbb","bbbabbbbbab","bbbbbbbbbbb",".bbbbbbbbb.","...aaaaa...","...aaaaa...","...aaaaa...","..aaaaaaa..","..........."],
+ paw:["...bb.bb...","...bb.bb...",".bb.....bb.",".bb.....bb.","...........","....bbb....","..bbbbbbb..",".bbbbbbbbb.",".bbbbbbbbb.","..bbb.bbb..","..........."],
  bot:[".....b.....",".....a.....","..aaaaaaa..",".aaaaaaaaa.",".aa.aaa.aa.",".aaaaaaaaa.",".abaaaaaba.",".aaa...aaa.","..aaaaaaa..","...a...a...","..aa...aa.."]
 };
 const MINI={heart:[".b.b.","bbbbb","bbbbb",".bbb.","..b.."],star:["..a..",".aaa.","aaaaa",".aaa.",".a.a."],flower:[".a.","ada",".a."]};
-const MINIFOR={daisy:"flower",star:"star",snow:"star",bot:"star",bunny:"flower"};
+const MINIFOR={daisy:"flower",star:"star",snow:"star",bot:"star",bunny:"flower",butterfly:"flower",mushroom:"flower",cloud:"star"};
 const ADJ=["Sugar-Coded","Velvet","Dreamy","Cosy","Sparkly","Soft-Launch","Petal","Moonlit","Cherry-Picked","Fluffy"];
-const NOUN={heart:"Heartbeat Knit",bow:"Bow Pullover",daisy:"Daisy Chain Knit",strawberry:"Strawberry Milk Knit",cherry:"Cherry Bomb Knit",star:"Wish-Upon Knit",bunny:"Bunny Hop Jumper",snow:"Snow Angel Knit",bot:"Sweet Bot Sweater"};
+const NOUN={heart:"Heartbeat Knit",bow:"Bow Pullover",daisy:"Daisy Chain Knit",strawberry:"Strawberry Milk Knit",cherry:"Cherry Bomb Knit",star:"Wish-Upon Knit",bunny:"Bunny Hop Jumper",snow:"Snow Angel Knit",bot:"Sweet Bot Sweater",butterfly:"Flutter Knit",cloud:"Cloud Nine Knit",bear:"Teddy Hug Sweater",mushroom:"Little Toadstool Knit",paw:"Paw-sitively Cosy Knit"};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const SIL="M160 40Q200 70 240 40L300 50Q340 68 356 120L384 292L338 306L298 178L302 334L98 334L102 178L62 306L16 292L44 120Q60 68 100 50Z";
 const ST="M5 9.8C2 8.4.6 5 1 .4 3.6 1.4 5 4.6 5 9.8ZM5 9.8C8 8.4 9.4 5 9 .4 6.4 1.4 5 4.6 5 9.8Z";
 function sweater(d,x){ // x = unique id prefix
-  const P=d.P,col=k=>k==="d"?GOLD:k==="a"?P.ink:k==="b"?P.acc:P.leaf;
+  const P=d.P,col=k=>k==="d"?GOLD:k==="a"?P.ink:k==="b"?P.acc:k==="e"?P.base:P.leaf;
   const R=`<path d="M292 50Q296 112 298 178" stroke="#000" stroke-opacity=".2" stroke-width="1.6" fill="none"/><path d="M293.6 50Q297.6 112 299.6 178" stroke="#fff" stroke-opacity=".22" stroke-width="1" fill="none"/>
 <path d="M384 292L338 306L345 333L391 319Z" fill="url(#${x}r)"/><path d="M384 292L338 306" stroke="#000" stroke-opacity=".2" stroke-width="2"/><path d="M345 333L391 319" stroke="#000" stroke-opacity=".12" stroke-width="2"/>`;
   const F=`<path d="M336 168Q352 182 372 174M340 206Q356 216 378 208M326 236Q344 248 372 242" stroke="#000" stroke-opacity=".16" stroke-width="5" fill="none" stroke-linecap="round"/>
@@ -365,9 +408,9 @@ ${mir(R)}
 }
 
 
-const MN={heart:"Hearts",bow:"Bows",daisy:"Daisies",strawberry:"Strawberries",cherry:"Cherries",star:"Stars",bunny:"Bunnies",snow:"Snowflakes",bot:"Robots"};
-const LAYN={hero:"Big centre",fairisle:"Fair isle",allover:"All-over"};
-const TINT={blush:"#ffe3ec",lilac:"#efe6fb",vanilla:"#fbf4ea",berry:"#ffe1ea",sky:"#e4f2fc"};
+const MN={heart:"Hearts",bow:"Bows",daisy:"Daisies",strawberry:"Strawberries",cherry:"Cherries",butterfly:"Butterflies",bunny:"Bunnies",bear:"Teddies",cloud:"Clouds",mushroom:"Mushrooms",paw:"Paws",star:"Stars",snow:"Snowflakes",bot:"Robots"};
+const LAYN={hero:"Big centre",fairisle:"Fair isle",allover:"All-over",stripes:"Stripes",gingham:"Gingham",argyle:"Argyle"};
+const TINT={blush:"#ffe3ec",lilac:"#efe6fb",vanilla:"#fbf4ea",berry:"#ffe1ea",sky:"#e4f2fc",peach:"#fff0e8",matcha:"#eef6e8",butter:"#fff8de",midnight:"#ebe7f8"};
 let st={pal:"blush",m1:"bow",m2:"strawberry",lk:"hero"},who="",to="",fmt="story";
 const valid=o=>PAL[o.pal]&&M[o.m1]&&M[o.m2]&&LAYN[o.lk];
 const idOf=o=>`${o.pal}-${o.m1}-${o.m2}-${o.lk}`;
@@ -400,8 +443,20 @@ function design(o){
     border(44);
     for(let c=-1;c<67;c+=9)stamp(mini,c,47);
     sprinkle(31,41,.02);
-  }else{
+  }else if(lk==="allover"){
     for(let k=0,rw=9;rw<56;rw+=12,k++)for(let c=(k%2?7:0);c<67;c+=14){stamp(M[(c/7+k)%2?m2:m1],c,rw);stamp(mini,c+12,rw+8)}
+  }else{
+    // a framed patch with the big motif, then the all-over texture around it
+    stamp(M[m1],22,22,2);
+    for(let rw=20;rw<=45;rw++)for(let c=20;c<=45;c++){const edge=rw===20||rw===45||c===20||c===45;put(c,rw,edge?((c+rw)%2?"b":"e"):"e")}
+    if(m2!==m1){stamp(mini,8,50);stamp(mini,54,50)}
+    for(let rw=6;rw<60;rw++)for(let c=0;c<67;c++){
+      let k=null;
+      if(lk==="stripes"){const m=rw%8;k=m<2?"a":m===4&&c%2?"b":null}
+      else if(lk==="gingham"){const a=Math.floor(c/3)%2,b=Math.floor(rw/3)%2;k=a&&b?"b":a||b?"a":null}
+      else{const dx=Math.abs((c%14)-7),dy=Math.abs((rw%14)-7),t=(Math.floor(c/14)+Math.floor(rw/14))%2;k=dx+dy<=5&&t?"a":dx+dy===7&&rw%2===0?"b":null}
+      if(k)put(c,rw,k);
+    }
   }
   return{S,P:PAL[o.pal],name:`The ${ADJ[h%ADJ.length]} ${NOUN[m1]}`,desc:`${PAL[o.pal].n} · ${MN[m1]}${m2!==m1?" & "+MN[m2].toLowerCase():""} · ${LAYN[lk]}`};
 }
@@ -411,7 +466,7 @@ function icon(k,P){
 let cur,timer;
 function render(anim=true,user=true){
   cur=design(st);
-  const s=$("#main");s.innerHTML=sweater(cur,"m");
+  const s=$("#main");s.innerHTML=`<g class="sway">${sweater(cur,"m")}</g>`;
   $("#name").textContent=cur.name;$("#desc").textContent=cur.desc;
   s.setAttribute("aria-label",`${cur.name}: ${cur.desc}`);
   if(anim){s.classList.remove("knit");void s.getBoundingClientRect();s.classList.add("knit")}
@@ -423,8 +478,8 @@ function render(anim=true,user=true){
 function chips(){
   const P=PAL[st.pal],ch=(k,on,inner)=>`<button class="chip" data-k="${k}" aria-pressed="${on}">${inner}</button>`;
   $("#pals").innerHTML=Object.entries(PAL).map(([k,v])=>ch(k,st.pal===k,`<span class="dots"><i style="background:${v.base}"></i><i style="background:${v.acc}"></i><i style="background:${v.ink}"></i></span>${v.n}`)).join("");
-  $("#m1s").innerHTML=Object.keys(M).map(k=>ch(k,st.m1===k,icon(k,P)+MN[k])).join("");
-  $("#m2s").innerHTML=Object.keys(M).map(k=>ch(k,st.m2===k,k===st.m1?icon(k,P)+"Same":icon(k,P)+MN[k])).join("");
+  $("#m1s").innerHTML=Object.keys(MN).map(k=>ch(k,st.m1===k,icon(k,P)+MN[k])).join("");
+  $("#m2s").innerHTML=Object.keys(MN).map(k=>ch(k,st.m2===k,k===st.m1?icon(k,P)+"Same":icon(k,P)+MN[k])).join("");
   $("#lays").innerHTML=Object.entries(LAYN).map(([k,n])=>ch(k,st.lk===k,n)).join("");
 }
 const bind=(sel,key)=>$(sel).addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st={...st,[key]:b.dataset.k};render()});
@@ -436,7 +491,7 @@ const any=o=>{const k=Object.keys(o);return k[Math.floor(Math.random()*k.length)
 $("#rand").addEventListener("click",()=>{let n;do{n={pal:any(PAL),m1:any(M),m2:any(M),lk:any(LAYN)}}while(idOf(n)===idOf(st));st=n;render()});
 function showView(o){
   mode="view";shown=idOf(o)+o.by+"|"+o.to;const d=design(strip(o));
-  $("#vsvg").innerHTML=sweater(d,"v");$("#vsvg").setAttribute("aria-label",`${d.name}: ${d.desc}`);
+  $("#vsvg").innerHTML=`<g class="sway">${sweater(d,"v")}</g>`;$("#vsvg").setAttribute("aria-label",`${d.name}: ${d.desc}`);
   $("#vname").textContent=d.name;$("#vdesc").textContent=d.desc;
   $("#vfrom").textContent=dedic(o.by,o.to)||"Someone designed a cosy sweater";
   $("#view").hidden=false;$("#app").hidden=true;document.title=`${d.name} · Knit Me Sweetly`;scrollTo(0,0);viewing=o;
@@ -496,7 +551,7 @@ function fit(x,t,max,y){let s=parseInt(x.font.match(/(\d+)px/)[1]);while(x.measu
 function W2(x){return x.canvas.width/2}
 
 /* ideas */
-const GAL=[{pal:"blush",m1:"bow",m2:"heart",lk:"hero"},{pal:"lilac",m1:"daisy",m2:"star",lk:"allover"},{pal:"vanilla",m1:"cherry",m2:"strawberry",lk:"fairisle"},{pal:"sky",m1:"bunny",m2:"snow",lk:"hero"}];
+const GAL=[{pal:"blush",m1:"bow",m2:"heart",lk:"hero"},{pal:"peach",m1:"butterfly",m2:"daisy",lk:"gingham"},{pal:"matcha",m1:"mushroom",m2:"daisy",lk:"stripes"},{pal:"midnight",m1:"star",m2:"cloud",lk:"argyle"},{pal:"lilac",m1:"daisy",m2:"star",lk:"allover"},{pal:"butter",m1:"bear",m2:"heart",lk:"stripes"},{pal:"vanilla",m1:"cherry",m2:"strawberry",lk:"fairisle"},{pal:"sky",m1:"bunny",m2:"snow",lk:"hero"}];
 $("#gal").innerHTML=GAL.map((o,i)=>{const d=design(o);return `<button data-i="${i}"><svg viewBox="0 -14 400 386" aria-hidden="true">${sweater(d,"g"+i)}</svg><b></b><span></span></button>`}).join("");
 [...$("#gal").children].forEach((b,i)=>{const d=design(GAL[i]);b.querySelector("b").textContent=d.name;b.querySelector("span").textContent=d.desc;
   b.addEventListener("click",()=>{st={...GAL[i]};render();$("#make").scrollIntoView()})});

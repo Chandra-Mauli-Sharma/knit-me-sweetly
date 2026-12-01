@@ -317,7 +317,7 @@ footer{background:light-dark(#4a1030,#12050d)}
 
 <section class="band" id="trending"><div class="wrap">
   <h2>Trending now</h2>
-  <p class="sub">Knits inspired by this year's internet: 3/12 sweater day, 6-7, aura points, "maxxing", "mogging", "huss huss", the Remember November polar bear, the nihilist penguin and performative matcha.</p>
+  <p class="sub">Knits inspired by this year's internet: 3/12 sweater day, 6-7, aura points, "maxxing", "mogging", "huss huss", the phool wala kambal, the Remember November polar bear, the nihilist penguin and performative matcha.</p>
   <div class="gal" id="tgal"></div>
 </div></section>
 
@@ -345,7 +345,8 @@ const PAL={
   peach:{n:"Peach",base:"#ffcdb5",ink:"#ffffff",acc:"#e8577e",leaf:"#7cc49a",rib:"#f2b39a"},
   matcha:{n:"Matcha",base:"#cfe2bf",ink:"#fffaf0",acc:"#e86f93",leaf:"#5f9a6b",rib:"#b6cfa3"},
   butter:{n:"Butter",base:"#fbe6a2",ink:"#ffffff",acc:"#e2577b",leaf:"#7ab88a",rib:"#ecd189"},
-  midnight:{n:"Midnight",base:"#2e2a4f",ink:"#ffd6e4",acc:"#f27aa6",leaf:"#9fe0c8",rib:"#211e3b"}
+  midnight:{n:"Midnight",base:"#2e2a4f",ink:"#ffd6e4",acc:"#f27aa6",leaf:"#9fe0c8",rib:"#211e3b"},
+  kambal:{n:"Kambal red",base:"#8e1630",ink:"#ffc2cf",acc:"#ee4d72",leaf:"#3f9a55",rib:"#6a0f22"}
 };
 const GOLD="#f6c445";
 const M={
@@ -366,12 +367,13 @@ const M={
  penguin:["...bbbbb...","..bbbbbbb..","..baabaab..","..bbbdbbb..",".bbaaaaabb.","bbbaaaaabbb","bbbaaaaabbb",".bbaaaaabb.","..baaaaab..","...bbbbb...","..dd...dd.."],
  matcha:["......b....",".....b.....","aaaaaaaaaaa",".accccccca.",".accccccca.",".accacacca.","..aaaaaaa..","..aaaaaaa..","..accccca..","...aaaaa...","..........."],
  runner:["........bb.","........bb.",".....bbbb..","aa..b.bb.b.","...b..bb..b","aaa...bb...",".....bbbb..","aa..bb...b.","...bb.....b","..bb.......",".bb........"],
+ rose:["...bbbbb...",".bbaaabbb..","bbabbbaabb.","babbaabbab.","bababbabab.","babbaabbab.",".bbabbbab..","..bbaaabbcc","cc.bbbbbccc","ccc.....cc.",".cc........"],
  bot:[".....b.....",".....a.....","..aaaaaaa..",".aaaaaaaaa.",".aa.aaa.aa.",".aaaaaaaaa.",".abaaaaaba.",".aaa...aaa.","..aaaaaaa..","...a...a...","..aa...aa.."]
 };
 const MINI={heart:[".b.b.","bbbbb","bbbbb",".bbb.","..b.."],star:["..a..",".aaa.","aaaaa",".aaa.",".a.a."],flower:[".a.","ada",".a."]};
-const MINIFOR={daisy:"flower",star:"star",snow:"star",bot:"star",bunny:"flower",butterfly:"flower",mushroom:"flower",cloud:"star"};
+const MINIFOR={rose:"flower",daisy:"flower",star:"star",snow:"star",bot:"star",bunny:"flower",butterfly:"flower",mushroom:"flower",cloud:"star"};
 const ADJ=["Sugar-Coded","Velvet","Dreamy","Cosy","Sparkly","Soft-Launch","Petal","Moonlit","Cherry-Picked","Fluffy"];
-const NOUN={heart:"Heartbeat Knit",bow:"Bow Pullover",daisy:"Daisy Chain Knit",strawberry:"Strawberry Milk Knit",cherry:"Cherry Bomb Knit",star:"Wish-Upon Knit",bunny:"Bunny Hop Jumper",snow:"Snow Angel Knit",bot:"Sweet Bot Sweater",butterfly:"Flutter Knit",cloud:"Cloud Nine Knit",bear:"Teddy Hug Sweater",mushroom:"Little Toadstool Knit",paw:"Paw-sitively Cosy Knit",polarbear:"Remember November Knit",penguin:"Deep Thoughts Penguin Knit",matcha:"Performative Matcha Knit",runner:"Huss Valley Knit"};
+const NOUN={heart:"Heartbeat Knit",bow:"Bow Pullover",daisy:"Daisy Chain Knit",strawberry:"Strawberry Milk Knit",cherry:"Cherry Bomb Knit",star:"Wish-Upon Knit",bunny:"Bunny Hop Jumper",snow:"Snow Angel Knit",bot:"Sweet Bot Sweater",butterfly:"Flutter Knit",cloud:"Cloud Nine Knit",bear:"Teddy Hug Sweater",mushroom:"Little Toadstool Knit",paw:"Paw-sitively Cosy Knit",polarbear:"Remember November Knit",penguin:"Deep Thoughts Penguin Knit",matcha:"Performative Matcha Knit",runner:"Huss Valley Knit",rose:"Phool Wala Kambal Knit"};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const SIL="M160 40Q200 70 240 40L300 50Q340 68 356 120L384 292L338 306L298 178L302 334L98 334L102 178L62 306L16 292L44 120Q60 68 100 50Z";
@@ -420,12 +422,12 @@ ${mir(R)}
 }
 
 
-const MN={heart:"Hearts",bow:"Bows",daisy:"Daisies",strawberry:"Strawberries",cherry:"Cherries",butterfly:"Butterflies",bunny:"Bunnies",bear:"Teddies",cloud:"Clouds",mushroom:"Mushrooms",paw:"Paws",star:"Stars",snow:"Snowflakes",polarbear:"Polar bears",penguin:"Penguins",matcha:"Matcha",runner:"Runners",bot:"Robots"};
-const LAYN={hero:"Big centre",fairisle:"Fair isle",allover:"All-over",stripes:"Stripes",gingham:"Gingham",argyle:"Argyle"};
-const TINT={blush:"#ffe3ec",lilac:"#efe6fb",vanilla:"#fbf4ea",berry:"#ffe1ea",sky:"#e4f2fc",peach:"#fff0e8",matcha:"#eef6e8",butter:"#fff8de",midnight:"#ebe7f8"};
+const MN={heart:"Hearts",bow:"Bows",daisy:"Daisies",strawberry:"Strawberries",cherry:"Cherries",butterfly:"Butterflies",bunny:"Bunnies",bear:"Teddies",cloud:"Clouds",mushroom:"Mushrooms",paw:"Paws",star:"Stars",snow:"Snowflakes",polarbear:"Polar bears",penguin:"Penguins",matcha:"Matcha",runner:"Runners",rose:"Roses",bot:"Robots"};
+const LAYN={hero:"Big centre",fairisle:"Fair isle",allover:"All-over",stripes:"Stripes",gingham:"Gingham",argyle:"Argyle",kambal:"Phool kambal"};
+const TINT={blush:"#ffe3ec",lilac:"#efe6fb",vanilla:"#fbf4ea",berry:"#ffe1ea",sky:"#e4f2fc",peach:"#fff0e8",matcha:"#eef6e8",butter:"#fff8de",midnight:"#ebe7f8",kambal:"#ffe3ea"};
 let st={pal:"blush",m1:"bow",m2:"strawberry",lk:"hero",tx:"none"},who="",to="",fmt="story";
-const TX={none:["No slogan",""],t312:["3/12","3/12"],t67:["6-7","6-7"],aura:["Aura +1000","+1000 AURA"],maxx:["Cozymaxxing","COZYMAXX"],mog:["Mogging","MOGGING"],lockedin:["Locked in","LOCKED IN"],delulu:["Delulu","DELULU"],nov26:["Remember Nov","NOV 2026"],huss:["Huss huss","HUSS HUSS"]};
-const GL={A:["010","101","111","101","101"],C:["011","100","100","100","011"],D:["110","101","101","101","110"],E:["111","100","110","100","111"],G:["0111","1000","1011","1001","0110"],I:["111","010","010","010","111"],K:["101","101","110","101","101"],L:["100","100","100","100","111"],M:["10001","11011","10101","10001","10001"],N:["1001","1101","1011","1001","1001"],O:["010","101","101","101","010"],R:["110","101","110","101","101"],S:["011","100","010","001","110"],U:["101","101","101","101","111"],H:["101","101","111","101","101"],V:["101","101","101","101","010"],X:["101","101","010","101","101"],Y:["101","101","010","010","010"],Z:["111","001","010","100","111"],"0":["111","101","101","101","111"],"1":["010","110","010","010","111"],"2":["110","001","010","100","111"],"3":["110","001","010","001","110"],"6":["011","100","110","101","010"],"7":["111","001","010","010","010"],"+":["000","010","111","010","000"],"-":["000","000","111","000","000"],"/":["001","001","010","100","100"]," ":["00","00","00","00","00"]};
+const TX={none:["No slogan",""],t312:["3/12","3/12"],t67:["6-7","6-7"],aura:["Aura +1000","+1000 AURA"],maxx:["Cozymaxxing","COZYMAXX"],mog:["Mogging","MOGGING"],lockedin:["Locked in","LOCKED IN"],delulu:["Delulu","DELULU"],nov26:["Remember Nov","NOV 2026"],huss:["Huss huss","HUSS HUSS"],phool:["Phool wala","PHOOL WALA"]};
+const GL={A:["010","101","111","101","101"],C:["011","100","100","100","011"],D:["110","101","101","101","110"],E:["111","100","110","100","111"],G:["0111","1000","1011","1001","0110"],I:["111","010","010","010","111"],K:["101","101","110","101","101"],L:["100","100","100","100","111"],M:["10001","11011","10101","10001","10001"],N:["1001","1101","1011","1001","1001"],O:["010","101","101","101","010"],R:["110","101","110","101","101"],S:["011","100","010","001","110"],U:["101","101","101","101","111"],H:["101","101","111","101","101"],P:["110","101","110","100","100"],W:["10001","10001","10101","11011","10001"],V:["101","101","101","101","010"],X:["101","101","010","101","101"],Y:["101","101","010","010","010"],Z:["111","001","010","100","111"],"0":["111","101","101","101","111"],"1":["010","110","010","010","111"],"2":["110","001","010","100","111"],"3":["110","001","010","001","110"],"6":["011","100","110","101","010"],"7":["111","001","010","010","010"],"+":["000","010","111","010","000"],"-":["000","000","111","000","000"],"/":["001","001","010","100","100"]," ":["00","00","00","00","00"]};
 const textBm=t=>{const rows=["","","","",""];[...t].forEach((ch,i)=>{const g=GL[ch]||GL[" "];for(let j=0;j<5;j++)rows[j]+=(i?"0":"")+g[j]});return rows.map(r=>r.replace(/1/g,"b").replace(/0/g,"."))};
 const valid=o=>PAL[o.pal]&&M[o.m1]&&M[o.m2]&&LAYN[o.lk];
 const idOf=o=>`${o.pal}-${o.m1}-${o.m2}-${o.lk}`+(o.tx&&o.tx!=="none"&&TX[o.tx]?"-"+o.tx:"");
@@ -467,6 +469,11 @@ function design(o){
     sprinkle(31,41,.02);
   }else if(lk==="allover"){
     for(let k=0,rw=9;rw<56;rw+=12,k++)for(let c=(k%2?7:0);c<67;c+=14){stamp(M[(c/7+k)%2?m2:m1],c,rw);stamp(mini,c+12,rw+8)}
+  }else if(lk==="kambal"){
+    // phool wala kambal: big tossed blooms all over and a scalloped blanket edge
+    for(let c=0;c<67;c++){put(c,53,(c%4<2)?"a":"e");put(c,54,(c%4===1||c%4===2)?"b":"e");put(c,55,c%2?"b":"a")}
+    [[1,7,m1],[34,5,m2],[56,14,m1],[14,24,m2],[44,27,m1],[-8,38,m1],[24,40,m2],[52,42,m2]].forEach(([c,rw,m])=>stamp(M[m],c,rw,2));
+    for(let rw=6;rw<53;rw++)for(let c=0;c<67;c++)if(r()<.03)put(c,rw,r()<.6?"c":"a");
   }else{
     // a framed patch with the big motif, then the all-over texture around it
     stamp(M[m1],22,22,2);
@@ -575,7 +582,7 @@ function W2(x){return x.canvas.width/2}
 
 /* ideas */
 const GAL=[{pal:"blush",m1:"bow",m2:"heart",lk:"hero"},{pal:"peach",m1:"butterfly",m2:"daisy",lk:"gingham"},{pal:"matcha",m1:"mushroom",m2:"daisy",lk:"stripes"},{pal:"midnight",m1:"star",m2:"cloud",lk:"argyle"},{pal:"lilac",m1:"daisy",m2:"star",lk:"allover"},{pal:"butter",m1:"bear",m2:"heart",lk:"stripes"},{pal:"vanilla",m1:"cherry",m2:"strawberry",lk:"fairisle"},{pal:"sky",m1:"bunny",m2:"snow",lk:"hero"}];
-const TREND=[{pal:"blush",m1:"heart",m2:"bow",lk:"gingham",tx:"t312"},{pal:"berry",m1:"cherry",m2:"heart",lk:"hero",tx:"t67"},{pal:"butter",m1:"star",m2:"heart",lk:"hero",tx:"aura"},{pal:"matcha",m1:"matcha",m2:"heart",lk:"stripes",tx:"maxx"},{pal:"midnight",m1:"polarbear",m2:"snow",lk:"hero",tx:"nov26"},{pal:"sky",m1:"penguin",m2:"snow",lk:"argyle",tx:"lockedin"},{pal:"lilac",m1:"butterfly",m2:"star",lk:"allover",tx:"mog"},{pal:"peach",m1:"runner",m2:"heart",lk:"stripes",tx:"huss"}];
+const TREND=[{pal:"blush",m1:"heart",m2:"bow",lk:"gingham",tx:"t312"},{pal:"berry",m1:"cherry",m2:"heart",lk:"hero",tx:"t67"},{pal:"butter",m1:"star",m2:"heart",lk:"hero",tx:"aura"},{pal:"matcha",m1:"matcha",m2:"heart",lk:"stripes",tx:"maxx"},{pal:"midnight",m1:"polarbear",m2:"snow",lk:"hero",tx:"nov26"},{pal:"sky",m1:"penguin",m2:"snow",lk:"argyle",tx:"lockedin"},{pal:"kambal",m1:"rose",m2:"rose",lk:"kambal",tx:"none"},{pal:"peach",m1:"runner",m2:"heart",lk:"stripes",tx:"huss"}];
 function gallery(sel,list,pre){
   $(sel).innerHTML=list.map((o,i)=>{const d=design(o);return `<button data-i="${i}"><svg viewBox="0 -14 400 386" aria-hidden="true">${sweater(d,pre+i)}</svg><b></b><span></span></button>`}).join("");
   [...$(sel).children].forEach((b,i)=>{const d=design(list[i]);b.querySelector("b").textContent=d.name;b.querySelector("span").textContent=d.desc;

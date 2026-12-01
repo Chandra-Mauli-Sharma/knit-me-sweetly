@@ -143,6 +143,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--rose);o
 .vcat{width:130px}
 .top{flex-wrap:nowrap;align-items:center}
 .sub{margin:8px 0 0;color:var(--mute);max-width:70ch}
+.seg .chip{flex:1;justify-content:center;font-size:15px}
 .alt{background:light-dark(#ffeef3,#250c1c)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
 .gal button{background:linear-gradient(var(--studio),light-dark(#ffe6ee,#240a1b));border:1px solid var(--line);border-radius:22px;padding:12px 12px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
@@ -272,6 +273,7 @@ footer{background:light-dark(#4a1030,#12050d)}
       <div class="cap"><h3 id="name">…</h3><small id="desc"></small></div>
     </div>
     <div class="panel">
+      <div><span class="lab" id="itL">What are you making?</span><div class="chips seg" id="items" role="group" aria-labelledby="itL"><button class="chip" data-k="sweater">Sweater</button><button class="chip" data-k="kambal">Phool wala kambal</button></div></div>
       <div><span class="lab" id="palL">Colour</span><div class="chips" id="pals" role="group" aria-labelledby="palL"></div></div>
       <div><span class="lab" id="m1L">Motif</span><div class="chips" id="m1s" role="group" aria-labelledby="m1L"></div></div>
       <div><span class="lab" id="m2L">Second motif</span><div class="chips" id="m2s" role="group" aria-labelledby="m2L"></div></div>
@@ -425,18 +427,19 @@ ${mir(R)}
 const MN={heart:"Hearts",bow:"Bows",daisy:"Daisies",strawberry:"Strawberries",cherry:"Cherries",butterfly:"Butterflies",bunny:"Bunnies",bear:"Teddies",cloud:"Clouds",mushroom:"Mushrooms",paw:"Paws",star:"Stars",snow:"Snowflakes",polarbear:"Polar bears",penguin:"Penguins",matcha:"Matcha",runner:"Runners",rose:"Roses",bot:"Robots"};
 const LAYN={hero:"Big centre",fairisle:"Fair isle",allover:"All-over",stripes:"Stripes",gingham:"Gingham",argyle:"Argyle",kambal:"Phool kambal"};
 const TINT={blush:"#ffe3ec",lilac:"#efe6fb",vanilla:"#fbf4ea",berry:"#ffe1ea",sky:"#e4f2fc",peach:"#fff0e8",matcha:"#eef6e8",butter:"#fff8de",midnight:"#ebe7f8",kambal:"#ffe3ea"};
-let st={pal:"blush",m1:"bow",m2:"strawberry",lk:"hero",tx:"none"},who="",to="",fmt="story";
+let st={pal:"blush",m1:"bow",m2:"strawberry",lk:"hero",tx:"none",it:"sweater"},who="",to="",fmt="story";
 const TX={none:["No slogan",""],t312:["3/12","3/12"],t67:["6-7","6-7"],aura:["Aura +1000","+1000 AURA"],maxx:["Cozymaxxing","COZYMAXX"],mog:["Mogging","MOGGING"],lockedin:["Locked in","LOCKED IN"],delulu:["Delulu","DELULU"],nov26:["Remember Nov","NOV 2026"],huss:["Huss huss","HUSS HUSS"],phool:["Phool wala","PHOOL WALA"]};
 const GL={A:["010","101","111","101","101"],C:["011","100","100","100","011"],D:["110","101","101","101","110"],E:["111","100","110","100","111"],G:["0111","1000","1011","1001","0110"],I:["111","010","010","010","111"],K:["101","101","110","101","101"],L:["100","100","100","100","111"],M:["10001","11011","10101","10001","10001"],N:["1001","1101","1011","1001","1001"],O:["010","101","101","101","010"],R:["110","101","110","101","101"],S:["011","100","010","001","110"],U:["101","101","101","101","111"],H:["101","101","111","101","101"],P:["110","101","110","100","100"],W:["10001","10001","10101","11011","10001"],V:["101","101","101","101","010"],X:["101","101","010","101","101"],Y:["101","101","010","010","010"],Z:["111","001","010","100","111"],"0":["111","101","101","101","111"],"1":["010","110","010","010","111"],"2":["110","001","010","100","111"],"3":["110","001","010","001","110"],"6":["011","100","110","101","010"],"7":["111","001","010","010","010"],"+":["000","010","111","010","000"],"-":["000","000","111","000","000"],"/":["001","001","010","100","100"]," ":["00","00","00","00","00"]};
 const textBm=t=>{const rows=["","","","",""];[...t].forEach((ch,i)=>{const g=GL[ch]||GL[" "];for(let j=0;j<5;j++)rows[j]+=(i?"0":"")+g[j]});return rows.map(r=>r.replace(/1/g,"b").replace(/0/g,"."))};
 const valid=o=>PAL[o.pal]&&M[o.m1]&&M[o.m2]&&LAYN[o.lk];
-const idOf=o=>`${o.pal}-${o.m1}-${o.m2}-${o.lk}`+(o.tx&&o.tx!=="none"&&TX[o.tx]?"-"+o.tx:"");
-const fromId=s=>{const [pal,m1,m2,lk,...nm]=(s||"").replace(/^#/,"").split("-");const o={pal,m1,m2,lk,tx:"none"};if(!valid(o))return null;if(nm.length&&TX[nm[0]]&&nm[0]!=="none")o.tx=nm.shift();o.by="";o.to="";let k=nm.some(w=>/^(from|to)$/i.test(w))?null:"by";const acc={by:[],to:[]};
+const idOf=o=>`${o.pal}-${o.m1}-${o.m2}-${o.lk}`+(o.tx&&o.tx!=="none"&&TX[o.tx]?"-"+o.tx:"")+(o.it==="kambal"?"-kb":"");
+const fromId=s=>{const [pal,m1,m2,lk,...nm]=(s||"").replace(/^#/,"").split("-");const o={pal,m1,m2,lk,tx:"none"};if(!valid(o))return null;if(nm.length&&TX[nm[0]]&&nm[0]!=="none")o.tx=nm.shift();o.it="sweater";if(nm[0]==="kb"){o.it="kambal";nm.shift()}o.by="";o.to="";let k=nm.some(w=>/^(from|to)$/i.test(w))?null:"by";const acc={by:[],to:[]};
   nm.forEach(w=>{if(/^from$/i.test(w))k="by";else if(/^to$/i.test(w))k="to";else if(k)acc[k].push(w)});
   o.by=acc.by.join(" ").slice(0,24);o.to=acc.to.join(" ").slice(0,24);return o};
-const dedic=(f,t)=>f&&t?`For ${t}, from ${f}`:t?`For ${t}`:f?`${f} designed a cosy sweater`:"";
+const dedic=(f,t,w="sweater")=>f&&t?`For ${t}, from ${f}`:t?`For ${t}`:f?`${f} designed a cosy ${w}`:"";
 const slug=s=>s.normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,24);
-const strip=o=>({pal:o.pal,m1:o.m1,m2:o.m2,lk:o.lk,tx:o.tx||"none"});
+const strip=o=>({pal:o.pal,m1:o.m1,m2:o.m2,lk:o.lk,tx:o.tx||"none",it:o.it==="kambal"?"kambal":"sweater"});
+const word=o=>o&&o.it==="kambal"?"kambal":"sweater";
 try{const s=JSON.parse(localStorage.getItem("purl2")||"{}");if(s.st&&valid(s.st))st=s.st;if(typeof s.who==="string")who=s.who;if(typeof s.to==="string")to=s.to}catch(e){}
 let mode="make",touched=false;
 $("#who").value=who;$("#to").value=to;
@@ -487,15 +490,42 @@ function design(o){
       if(k)put(c,rw,k);
     }
   }
-  return{S,P:PAL[o.pal],name:`The ${ADJ[h%ADJ.length]} ${NOUN[m1]}`,desc:`${PAL[o.pal].n} · ${MN[m1]}${m2!==m1?" & "+MN[m2].toLowerCase():""} · ${LAYN[lk]}${txt?` · “${TX[o.tx][0]}”`:""}`};
+  const kb=o.it==="kambal";return{S,P:PAL[o.pal],it:kb?"kambal":"sweater",name:`The ${ADJ[h%ADJ.length]} ${kb?(m1==="rose"?"Phool Wala Kambal":NOUN[m1].replace(/ (Knit|Sweater|Pullover|Jumper)$/,"")+" Kambal"):NOUN[m1]}`,desc:`${kb?"Kambal · ":""}${PAL[o.pal].n} · ${MN[m1]}${m2!==m1?" & "+MN[m2].toLowerCase():""} · ${LAYN[lk]}${txt?` · “${TX[o.tx][0]}”`:""}`};
 }
 function icon(k,P){
   return `<svg viewBox="-1 -1 13 13" aria-hidden="true"><rect x="-1" y="-1" width="13" height="13" fill="${P.base}"/>${M[k].map((row,j)=>[...row].map((ch,i)=>ch==="."?"":`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ch==="d"?GOLD:ch==="a"?P.ink:ch==="b"?P.acc:P.leaf}"/>`).join("")).join("")}</svg>`;
 }
+function blanket(d,x){
+  const P=d.P,col=k=>k==="d"?GOLD:k==="a"?P.ink:k==="b"?P.acc:k==="e"?P.base:P.leaf;
+  const B="M46 30Q200 38 354 30L362 336Q326 354 286 342Q244 330 200 344Q156 358 114 344Q74 332 38 342Z";
+  return `<defs>
+<clipPath id="${x}bc"><path d="${B}"/></clipPath>
+<linearGradient id="${x}fold" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".12" stop-color="#fff" stop-opacity=".1"/><stop offset=".26" stop-color="#000" stop-opacity=".15"/><stop offset=".42" stop-color="#fff" stop-opacity=".12"/><stop offset=".56" stop-color="#000" stop-opacity=".12"/><stop offset=".72" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+<linearGradient id="${x}top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+<linearGradient id="${x}sat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+<linearGradient id="${x}gd" x1="0" x2="1"><stop offset="0" stop-color="#b8863b"/><stop offset=".5" stop-color="#f3d08a"/><stop offset="1" stop-color="#b8863b"/></linearGradient>
+<filter id="${x}soft"><feGaussianBlur stdDeviation=".9"/></filter>
+<filter id="${x}plush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .12 0"/></filter>
+<filter id="${x}b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<path d="${B}" transform="translate(6 14)" fill="#5a1236" opacity=".22" filter="url(#${x}b6)"/>
+<path d="M50 31Q200 6 350 31L346 12Q200 -6 54 12Z" fill="${P.base}"/><path d="M50 31Q200 6 350 31L346 12Q200 -6 54 12Z" fill="#000" opacity=".32"/>
+<g clip-path="url(#${x}bc)">
+<rect x="0" y="0" width="400" height="372" fill="${P.base}"/>
+<g filter="url(#${x}soft)">${d.S.map(([c,rw,k])=>`<rect x="${c*6-.4}" y="${rw*6-.4}" width="6.8" height="6.8" rx="2" fill="${col(k)}"/>`).join("")}</g>
+<rect x="0" y="0" width="400" height="372" filter="url(#${x}plush)"/>
+<rect x="0" y="0" width="400" height="372" fill="url(#${x}fold)"/><rect x="0" y="0" width="400" height="372" fill="url(#${x}top)"/>
+</g>
+<path d="${B}" fill="none" stroke="${P.rib}" stroke-width="14" stroke-linejoin="round"/>
+<path d="${B}" fill="none" stroke="url(#${x}sat)" stroke-width="14" stroke-linejoin="round"/>
+<path d="${B}" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.5"/>
+<rect x="14" y="16" width="372" height="12" rx="6" fill="url(#${x}gd)"/><circle cx="14" cy="22" r="11" fill="url(#${x}gd)"/><circle cx="386" cy="22" r="11" fill="url(#${x}gd)"/>`;
+}
+const art=(d,x)=>d.it==="kambal"?blanket(d,x):sweater(d,x);
 let cur,timer;
 function render(anim=true,user=true){
   cur=design(st);
-  const s=$("#main");s.innerHTML=`<g class="sway">${sweater(cur,"m")}</g>`;
+  const s=$("#main");s.innerHTML=`<g class="sway">${art(cur,"m")}</g>`;
   $("#name").textContent=cur.name;$("#desc").textContent=cur.desc;
   s.setAttribute("aria-label",`${cur.name}: ${cur.desc}`);
   if(anim){s.classList.remove("knit");void s.getBoundingClientRect();s.classList.add("knit")}
@@ -505,6 +535,7 @@ function render(anim=true,user=true){
   chips();shareText();clearTimeout(timer);timer=setTimeout(makeCard,250);
 }
 function chips(){
+  document.querySelectorAll("#items .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===(st.it||"sweater")));
   const P=PAL[st.pal],ch=(k,on,inner)=>`<button class="chip" data-k="${k}" aria-pressed="${on}">${inner}</button>`;
   $("#pals").innerHTML=Object.entries(PAL).map(([k,v])=>ch(k,st.pal===k,`<span class="dots"><i style="background:${v.base}"></i><i style="background:${v.acc}"></i><i style="background:${v.ink}"></i></span>${v.n}`)).join("");
   $("#m1s").innerHTML=Object.keys(MN).map(k=>ch(k,st.m1===k,icon(k,P)+MN[k])).join("");
@@ -513,17 +544,18 @@ function chips(){
   $("#txs").innerHTML=Object.entries(TX).map(([k,[n]])=>ch(k,(st.tx||"none")===k,n)).join("");
 }
 const bind=(sel,key)=>$(sel).addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st={...st,[key]:b.dataset.k};render()});
+$("#items").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;if(k===st.it)return;st=k==="kambal"?{...st,it:"kambal",pal:"kambal",m1:"rose",m2:"rose",lk:"kambal"}:{...st,it:"sweater"};render()});
 bind("#pals","pal");bind("#m1s","m1");bind("#m2s","m2");bind("#lays","lk");bind("#txs","tx");
 function save(){try{localStorage.setItem("purl2",JSON.stringify({st,who,to}))}catch(e){}}
 const nameIn=()=>{who=$("#who").value.trim();to=$("#to").value.trim();shareText();clearTimeout(timer);timer=setTimeout(makeCard,350);save()};
 $("#who").addEventListener("input",nameIn);$("#to").addEventListener("input",nameIn);
 const any=o=>{const k=Object.keys(o);return k[Math.floor(Math.random()*k.length)]};
-$("#rand").addEventListener("click",()=>{let n;do{n={pal:any(PAL),m1:any(M),m2:any(M),lk:any(LAYN),tx:Math.random()<.35?any(TX):"none"}}while(idOf(n)===idOf(st));st=n;render()});
+$("#rand").addEventListener("click",()=>{let n;do{n={pal:any(PAL),m1:any(M),m2:any(M),lk:any(LAYN),tx:Math.random()<.35?any(TX):"none",it:st.it}}while(idOf(n)===idOf(st));st=n;render()});
 function showView(o){
   mode="view";shown=idOf(o)+o.by+"|"+o.to;const d=design(strip(o));
-  $("#vsvg").innerHTML=`<g class="sway">${sweater(d,"v")}</g>`;$("#vsvg").setAttribute("aria-label",`${d.name}: ${d.desc}`);
+  $("#vsvg").innerHTML=`<g class="sway">${art(d,"v")}</g>`;$("#vsvg").setAttribute("aria-label",`${d.name}: ${d.desc}`);
   $("#vname").textContent=d.name;$("#vdesc").textContent=d.desc;
-  $("#vfrom").textContent=dedic(o.by,o.to)||"Someone designed a cosy sweater";
+  $("#vfrom").textContent=dedic(o.by,o.to,word(o))||`Someone designed a cosy ${word(o)}`;
   $("#view").hidden=false;$("#app").hidden=true;document.title=`${d.name} · Knit Me Sweetly`;scrollTo(0,0);viewing=o;
 }
 let shown="",viewing=null;
@@ -531,7 +563,7 @@ const fromLink=()=>{const o=fromId(location.hash);if(!o)return;
   if(mode==="make"&&touched&&idOf(o)===idOf(st))return; // our own link update
   if(idOf(o)+o.by+"|"+o.to!==shown)showView(o)};
 $("#makeOwn").addEventListener("click",()=>{mode="make";touched=true;if(viewing)st=strip(viewing);$("#view").hidden=true;$("#app").hidden=false;document.title="Knit Me Sweetly";render(true,true);scrollTo(0,0)});
-["#pals","#m1s","#m2s","#lays","#txs","#rand","#gal","#tgal","#who","#to"].forEach(s=>$(s).addEventListener("pointerdown",()=>touched=true,{capture:true}));
+["#items","#pals","#m1s","#m2s","#lays","#txs","#rand","#gal","#tgal","#who","#to"].forEach(s=>$(s).addEventListener("pointerdown",()=>touched=true,{capture:true}));
 addEventListener("hashchange",fromLink);addEventListener("pageshow",fromLink);
 let polls=0;const poll=setInterval(()=>{fromLink();if(++polls>20)clearInterval(poll)},150);
 
@@ -539,7 +571,7 @@ let polls=0;const poll=setInterval(()=>{fromLink();if(++polls>20)clearInterval(p
 const link=()=>{const f=slug(who),t=slug(to);return SITE+"#"+idOf(st)+(f?"-from-"+f:"")+(t?"-to-"+t:"")};
 let capTxt="";
 function shareText(){
-  const mine=to?`A cosy sweater for ${to}`:who?`${who}'s cosy sweater`:"My cosy sweater";
+  const w=word(st),mine=to?`A cosy ${w} for ${to}`:who?`${who}'s cosy ${w}`:`My cosy ${w}`;
   capTxt=`${mine} 🎀 ${cur.name}\n${cur.desc}\nDesign your own: link in my story\n\n#KnitMeSweetly #SweaterWeather #CosyKnit #KnitAesthetic #PinkAesthetic`;
   $("#caption").textContent=capTxt;
   const t=encodeURIComponent(`${mine}: ${cur.name} 🎀 #KnitMeSweetly`),u=encodeURIComponent(link()),all=encodeURIComponent(`${mine}: ${cur.name} 🎀\nDesign yours: ${link()}\n#KnitMeSweetly`);
@@ -557,7 +589,7 @@ async function makeCard(){
   const my=++job,W=1080,H=fmt==="story"?1920:fmt==="square"?1080:1350,P=cur.P;
   try{
     try{await Promise.all([document.fonts.load("600 64px Fredoka"),document.fonts.load("600 34px Nunito")])}catch(e){}
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 400 386" width="1000" height="965">${sweater(cur,"x")}</svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 400 386" width="1000" height="965">${art(cur,"x")}</svg>`;
     const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
     const img=new Image();img.src=url;await img.decode();
     if(my!==job){URL.revokeObjectURL(url);return}
@@ -572,7 +604,7 @@ async function makeCard(){
     x.drawImage(img,(W-sw)/2,top,sw,sh);URL.revokeObjectURL(url);
     const ny=top+sh+(fmt==="story"?110:80);
     x.font=`600 ${fmt==="square"?52:64}px Fredoka, Nunito, sans-serif`;x.fillStyle="#4a1030";fit(x,cur.name,W-120,ny);
-    x.font="600 34px Nunito, sans-serif";x.fillStyle="#8a5a72";x.fillText(to?dedic(who,to):who?`${who}'s sweater`:cur.desc,W/2,ny+(fmt==="square"?46:60));
+    x.font="600 34px Nunito, sans-serif";x.fillStyle="#8a5a72";x.fillText(to?dedic(who,to,word(st)):who?`${who}'s ${word(st)}`:cur.desc,W/2,ny+(fmt==="square"?46:60));
     x.font="800 28px Nunito, sans-serif";x.fillStyle="#e0315b";x.fillText("Design yours · #KnitMeSweetly",W/2,H-(fmt==="story"?260:44));
     $("#card").src=cv.toDataURL("image/png");$("#card").alt=`Share card: ${cur.name}`;
   }catch(e){if(my===job)say("The picture couldn't be made in this browser. A screenshot of the sweater works too.")}
@@ -582,9 +614,9 @@ function W2(x){return x.canvas.width/2}
 
 /* ideas */
 const GAL=[{pal:"blush",m1:"bow",m2:"heart",lk:"hero"},{pal:"peach",m1:"butterfly",m2:"daisy",lk:"gingham"},{pal:"matcha",m1:"mushroom",m2:"daisy",lk:"stripes"},{pal:"midnight",m1:"star",m2:"cloud",lk:"argyle"},{pal:"lilac",m1:"daisy",m2:"star",lk:"allover"},{pal:"butter",m1:"bear",m2:"heart",lk:"stripes"},{pal:"vanilla",m1:"cherry",m2:"strawberry",lk:"fairisle"},{pal:"sky",m1:"bunny",m2:"snow",lk:"hero"}];
-const TREND=[{pal:"blush",m1:"heart",m2:"bow",lk:"gingham",tx:"t312"},{pal:"berry",m1:"cherry",m2:"heart",lk:"hero",tx:"t67"},{pal:"butter",m1:"star",m2:"heart",lk:"hero",tx:"aura"},{pal:"matcha",m1:"matcha",m2:"heart",lk:"stripes",tx:"maxx"},{pal:"midnight",m1:"polarbear",m2:"snow",lk:"hero",tx:"nov26"},{pal:"sky",m1:"penguin",m2:"snow",lk:"argyle",tx:"lockedin"},{pal:"kambal",m1:"rose",m2:"rose",lk:"kambal",tx:"none"},{pal:"peach",m1:"runner",m2:"heart",lk:"stripes",tx:"huss"}];
+const TREND=[{pal:"blush",m1:"heart",m2:"bow",lk:"gingham",tx:"t312"},{pal:"berry",m1:"cherry",m2:"heart",lk:"hero",tx:"t67"},{pal:"butter",m1:"star",m2:"heart",lk:"hero",tx:"aura"},{pal:"matcha",m1:"matcha",m2:"heart",lk:"stripes",tx:"maxx"},{pal:"midnight",m1:"polarbear",m2:"snow",lk:"hero",tx:"nov26"},{pal:"sky",m1:"penguin",m2:"snow",lk:"argyle",tx:"lockedin"},{pal:"kambal",m1:"rose",m2:"rose",lk:"kambal",tx:"none",it:"kambal"},{pal:"peach",m1:"runner",m2:"heart",lk:"stripes",tx:"huss"}];
 function gallery(sel,list,pre){
-  $(sel).innerHTML=list.map((o,i)=>{const d=design(o);return `<button data-i="${i}"><svg viewBox="0 -14 400 386" aria-hidden="true">${sweater(d,pre+i)}</svg><b></b><span></span></button>`}).join("");
+  $(sel).innerHTML=list.map((o,i)=>{const d=design(o);return `<button data-i="${i}"><svg viewBox="0 -14 400 386" aria-hidden="true">${art(d,pre+i)}</svg><b></b><span></span></button>`}).join("");
   [...$(sel).children].forEach((b,i)=>{const d=design(list[i]);b.querySelector("b").textContent=d.name;b.querySelector("span").textContent=d.desc;
     b.addEventListener("click",()=>{st=strip(list[i]);render();$("#make").scrollIntoView()})});
 }

@@ -32,7 +32,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .logo svg{width:26px;height:26px}
 nav .links{display:flex;gap:4px 20px;flex-wrap:wrap;margin-left:auto}
 nav .links a{text-decoration:none;opacity:.85;padding:10px 0}nav .links a:hover{opacity:1;text-decoration:underline}
-.hero{background:var(--hero);position:relative;overflow:hidden}
+.hero{background:var(--hero);position:relative;overflow:clip}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
 background:radial-gradient(circle,light-dark(#ffffff,#ffffff22) 1.5px,transparent 2px) 0 0/26px 26px,radial-gradient(circle,light-dark(#ffb3c9,#e0315b55) 1.5px,transparent 2px) 13px 13px/26px 26px}
 .hero .wrap{position:relative}
@@ -119,6 +119,26 @@ footer{background:var(--plum);color:#f3c9d8;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.gen,.share{grid-template-columns:minmax(0,1fr)}.stage{position:static}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{max-width:420px;width:100%;margin:0 auto}}
 @media(max-width:600px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}.count div{min-width:58px}.count b{font-size:23px}}
+@supports(min-height:100svh){#view{min-height:calc(100svh - 60px)}}
+@media(max-width:600px){
+  .band{padding:22px 16px}
+  .top{margin-bottom:14px}.top h1{font-size:34px}.top p{font-size:15.5px;margin-top:6px}
+  .gen{gap:14px}
+  .stage{position:sticky;top:0;z-index:5;margin:0 -16px;padding:8px 16px 10px;border-radius:0 0 24px 24px;box-shadow:0 10px 24px light-dark(#e0315b2a,#0009)}
+  #main{height:min(30vh,260px);width:100%}
+  .cap{justify-content:center;margin-top:2px}.cap h3{font-size:17px;text-align:center}.cap small{display:none}
+  .panel{padding:16px;gap:16px;border-radius:20px}
+  .panel .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .panel .chips::-webkit-scrollbar{display:none}
+  .panel .chip{flex:none;scroll-snap-align:start}
+  .panel .row .btn{flex:1;padding-inline:12px}
+  .shot{max-width:290px}
+  .steps .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.steps .row .go{grid-column:1/-1}
+  .gal{gap:12px}.gal button{padding:8px 8px 12px;border-radius:18px}.gal b{font-size:14px}
+  footer .wrap{flex-direction:column;gap:6px}
+  .vw{gap:10px}#vname{font-size:30px}.from{font-size:16px}
+}
+@media(max-width:380px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>

@@ -432,7 +432,7 @@ const idOf=o=>`${o.pal}-${o.m1}-${o.m2}-${o.lk}`+(o.tx&&o.tx!=="none"&&TX[o.tx]?
 const fromId=s=>{const [pal,m1,m2,lk,...nm]=(s||"").replace(/^#/,"").split("-");const o={pal,m1,m2,lk,tx:"none"};if(!valid(o))return null;if(nm.length&&TX[nm[0]]&&nm[0]!=="none")o.tx=nm.shift();o.by="";o.to="";let k=nm.some(w=>/^(from|to)$/i.test(w))?null:"by";const acc={by:[],to:[]};
   nm.forEach(w=>{if(/^from$/i.test(w))k="by";else if(/^to$/i.test(w))k="to";else if(k)acc[k].push(w)});
   o.by=acc.by.join(" ").slice(0,24);o.to=acc.to.join(" ").slice(0,24);return o};
-const dedic=(f,t)=>f&&t?`For ${t}, with love from ${f}`:t?`For ${t}, with love`:f?`${f} designed a cosy sweater`:"";
+const dedic=(f,t)=>f&&t?`For ${t}, from ${f}`:t?`For ${t}`:f?`${f} designed a cosy sweater`:"";
 const slug=s=>s.normalize("NFKD").replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/\s+/g,"-").slice(0,24);
 const strip=o=>({pal:o.pal,m1:o.m1,m2:o.m2,lk:o.lk,tx:o.tx||"none"});
 try{const s=JSON.parse(localStorage.getItem("purl2")||"{}");if(s.st&&valid(s.st))st=s.st;if(typeof s.who==="string")who=s.who;if(typeof s.to==="string")to=s.to}catch(e){}

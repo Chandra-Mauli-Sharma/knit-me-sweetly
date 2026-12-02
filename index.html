@@ -669,7 +669,7 @@ function scheduleCard(d=300){clearTimeout(timer);timer=setTimeout(()=>{if(!share
 new IntersectionObserver(es=>{shareNear=es[0].isIntersecting;if(shareNear&&cardDirty)scheduleCard(450)},{threshold:0.25}).observe($("#share .shot"));
 /* gallery thumbnails: drawn in the background, one per idle moment, as plain images */
 const thumbQ=[];
-const lite=s=>s.replace(/ filter="url\(#[a-z0-9]+(fz|plush|b3|b6|soft)\)"/g,"").replace(/<path[^>]*opacity="\.(22|18)"[^>]*\/>/g,"").replace(/<path[^>]*filter="url\(#[a-z0-9]+ha\)"\/>/g,"").replace(/<rect[^>]*filter="url\(#[a-z0-9]+plush\)"\/>/g,"");
+const lite=s=>s.replace(/<rect[^>]*filter="url\(#[a-z0-9]+plush\)"\/>/g,"").replace(/<path[^>]*filter="url\(#[a-z0-9]+ha\)"\/>/g,"").replace(/<path[^>]*opacity="\.(22|18)"[^>]*\/>/g,"").replace(/ filter="url\(#[a-z0-9]+(fz|b3|b6|soft)\)"/g,"");
 const idle=f=>("requestIdleCallback" in window)?requestIdleCallback(f,{timeout:400}):setTimeout(f,60);
 async function bakeNext(){
   if(performance.now()-lastScroll<400){setTimeout(()=>idle(bakeNext),250);return}

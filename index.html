@@ -144,6 +144,23 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--rose);o
 .top{flex-wrap:nowrap;align-items:center}
 .sub{margin:8px 0 0;color:var(--mute);max-width:70ch}
 .seg .chip{flex:1;justify-content:center;font-size:15px}
+#egg{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 50% 30%,#ffe3ecee,#f7a8c0ee);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:eggIn .5s ease both}
+#egg[hidden]{display:none}
+@keyframes eggIn{from{opacity:0}}
+.eggcard{position:relative;z-index:2;width:min(440px,100%);background:#fffc;border:2px solid #fff;border-radius:32px;padding:18px 22px 26px;text-align:center;box-shadow:0 30px 80px #c2185b40;color:#4a1030;animation:eggPop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes eggPop{from{transform:scale(.85) translateY(20px);opacity:0}}
+#eggsvg{width:100%;height:auto;display:block}
+#eggsvg.knit{animation:knit 1.6s steps(26) both}
+#eggT{font-size:clamp(30px,6vw,40px);margin-top:4px}#eggT em{font-style:normal;color:#e0315b}
+.eggcard p{margin:8px auto 0;max-width:32ch;color:#8a5a72;font-size:16px}
+.eggx{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#4a103014;color:#4a1030;font:700 26px/1 Nunito;cursor:pointer}
+.hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hearts i{position:absolute;bottom:-40px;width:22px;height:22px;background:#e0315b;transform:rotate(45deg);opacity:.0;animation:float 6s linear infinite}
+.hearts i::before,.hearts i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:inherit}
+.hearts i::before{left:-11px}.hearts i::after{top:-11px}
+@keyframes float{0%{transform:translateY(0) rotate(45deg);opacity:0}10%{opacity:.7}100%{transform:translateY(-110vh) rotate(45deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hearts{display:none}.eggcard,#egg{animation:none}}
+.top .cat .ball{cursor:pointer}
 .alt{background:light-dark(#ffeef3,#250c1c)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
 .gal button{background:linear-gradient(var(--studio),light-dark(#ffe6ee,#240a1b));border:1px solid var(--line);border-radius:22px;padding:12px 12px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
@@ -329,6 +346,15 @@ footer{background:light-dark(#4a1030,#12050d)}
 </div></section>
 
 </div>
+<div id="egg" hidden role="dialog" aria-modal="true" aria-labelledby="eggT">
+  <div class="eggcard">
+    <button class="eggx" id="eggX" aria-label="Close">×</button>
+    <svg id="eggsvg" viewBox="0 -14 400 386" role="img"></svg>
+    <h2 id="eggT"></h2>
+    <p>This whole thing started as her idea. Every stitch here is a thank you.</p>
+  </div>
+  <div class="hearts" aria-hidden="true"></div>
+</div>
 <footer class="band"><div class="wrap">
   <span class="ff">Knit Me Sweetly · 3 December 2026</span>
   <span>Designs are made in your browser. Nothing is uploaded.</span>
@@ -450,7 +476,7 @@ function design(o){
   const put=(c,rw,k)=>{if(c<0||c>66||rw<6||rw>59)return;const t=c+","+rw;if(taken.has(t))return;taken.add(t);S.push([c,rw,k])};
   const stamp=(bm,c0,r0,sc=1)=>bm.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch===".")return;for(let a=0;a<sc;a++)for(let b=0;b<sc;b++)put(c0+i*sc+a,r0+j*sc+b,ch)}));
   const border=rw=>{for(let c=0;c<67;c+=2)put(c+(rw%2),rw,"b")};
-  const txt=TX[o.tx]&&TX[o.tx][1];let tsc=0;
+  const txt=o.txt||(TX[o.tx]&&TX[o.tx][1]);let tsc=0;
   if(txt){
     const bm=textBm(txt),w=bm[0].length,sc=w*2<=40?2:1,r0=sc===2?10:11;tsc=sc;const c0=33-Math.floor(w*sc/2),r1=r0+5*sc-1;
     stamp(bm,c0,r0,sc);
@@ -559,7 +585,24 @@ function showView(o){
   $("#view").hidden=false;$("#app").hidden=true;document.title=`${d.name} · Knit Me Sweetly`;scrollTo(0,0);viewing=o;
 }
 let shown="",viewing=null;
-const fromLink=()=>{const o=fromId(location.hash);if(!o)return;
+/* a little hidden thank-you */
+const _k=[90,86,89,86,68,94].map(c=>String.fromCharCode(c^23)).join("");
+function showEgg(){
+  const nm=_k[0]+_k.slice(1).toLowerCase();
+  const d=design({pal:"blush",m1:"heart",m2:"bow",lk:"hero",tx:"none",it:"sweater",txt:_k});
+  const s=$("#eggsvg");s.innerHTML=`<g class="sway">${sweater(d,"z")}</g>`;s.setAttribute("aria-label",`A pink sweater with ${nm} knitted on it`);
+  s.classList.remove("knit");void s.getBoundingClientRect();s.classList.add("knit");
+  $("#eggT").innerHTML=`For <em></em>`;$("#eggT em").textContent=nm;
+  $("#egg .hearts").innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;animation-delay:${(i*0.37)%6}s;transform:scale(${0.5+(i%4)*0.2});background:${i%3?"#e0315b":"#fff"}"></i>`).join("");
+  $("#egg").hidden=false;$("#eggX").focus();
+}
+function hideEgg(){$("#egg").hidden=true;if(location.hash==="#for-her")try{location.replace("#")}catch(e){}}
+$("#eggX").addEventListener("click",hideEgg);
+$("#egg").addEventListener("click",e=>{if(e.target.id==="egg")hideEgg()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#egg").hidden)hideEgg()});
+{const ball=document.querySelector(".top .cat .ball");if(ball){ball.insertAdjacentHTML("afterbegin",'<circle cx="146" cy="106" r="26" fill="transparent"/>');let n=0,t=0;
+  ball.addEventListener("click",()=>{clearTimeout(t);n++;ball.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:220});t=setTimeout(()=>n=0,2500);if(n>=5){n=0;showEgg()}});}}
+const fromLink=()=>{if(location.hash==="#for-her"){showEgg();return}const o=fromId(location.hash);if(!o)return;
   if(mode==="make"&&touched&&idOf(o)===idOf(st))return; // our own link update
   if(idOf(o)+o.by+"|"+o.to!==shown)showView(o)};
 $("#makeOwn").addEventListener("click",()=>{mode="make";touched=true;if(viewing)st=strip(viewing);$("#view").hidden=true;$("#app").hidden=false;document.title="Knit Me Sweetly";render(true,true);scrollTo(0,0)});
